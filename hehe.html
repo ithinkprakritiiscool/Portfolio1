@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Editing Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(180deg,#bfefff 0%,#eaf9ff 58%,#fff7fb 100%);
+    color:rgb(15, 9, 0);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Cherry blossom background */
+#blossom-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#blossom-tree {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(34vw, 360px);
+    height: min(42vw, 430px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tree-trunk,
+.tree-branch,
+.tree-bloom {
+    position: absolute;
+}
+
+.tree-trunk {
+    right: 32px;
+    top: 0;
+    width: 22px;
+    height: 260px;
+    border-radius: 0 0 20px 20px;
+    background:linear-gradient(90deg,#5f3528,#8a5541 48%,#4c281f);
+    transform: rotate(10deg);
+    transform-origin: top center;
+    box-shadow: -7px 14px 18px rgba(92,65,42,0.15);
+}
+
+.tree-branch {
+    height: 14px;
+    border-radius: 999px;
+    background:linear-gradient(90deg,#5a3025,#8a5541);
+    transform-origin: right center;
+}
+
+.branch-one {
+    right: 46px;
+    top: 88px;
+    width: 210px;
+    transform: rotate(-22deg);
+}
+
+.branch-two {
+    right: 48px;
+    top: 132px;
+    width: 165px;
+    transform: rotate(16deg);
+}
+
+.branch-three {
+    right: 54px;
+    top: 178px;
+    width: 125px;
+    transform: rotate(-40deg);
+}
+
+.tree-bloom {
+    width: 114px;
+    height: 88px;
+    border-radius: 56% 44% 58% 42%;
+    background:
+        radial-gradient(circle at 30% 34%,rgba(255,255,255,0.9) 0 9%,transparent 10%),
+        radial-gradient(circle at 66% 48%,rgba(255,255,255,0.65) 0 8%,transparent 9%),
+        radial-gradient(circle at 42% 70%,rgba(255,184,210,0.8) 0 9%,transparent 10%),
+        #ffd0df;
+    box-shadow:0 10px 25px rgba(230,118,156,0.2);
+    opacity:0.95;
+}
+
+.bloom-one {
+    right: 156px;
+    top: 32px;
+    transform: rotate(-10deg);
+}
+
+.bloom-two {
+    right: 74px;
+    top: 70px;
+    transform: rotate(16deg) scale(1.1);
+}
+
+.bloom-three {
+    right: 186px;
+    top: 124px;
+    transform: rotate(8deg) scale(0.86);
+}
+
+.bloom-four {
+    right: 42px;
+    top: 158px;
+    transform: rotate(-18deg) scale(0.78);
+}
+
+.falling-blossom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: rgba(244, 113, 163, 0.72);
+    font-size: 18px;
+    user-select: none;
+    pointer-events: none;
+    text-shadow:0 2px 8px rgba(255,255,255,0.75);
+    will-change: transform, opacity;
+}
+
+@media (max-width: 720px) {
+    #blossom-tree {
+        width: 230px;
+        height: 300px;
+    }
+
+    .tree-trunk {
+        right: 18px;
+        height: 210px;
+    }
+
+    .branch-one {
+        right: 32px;
+        width: 150px;
+    }
+
+    .branch-two {
+        right: 34px;
+        width: 130px;
+    }
+
+    .branch-three {
+        right: 38px;
+        width: 95px;
+    }
+
+    .tree-bloom {
+        width: 86px;
+        height: 68px;
+    }
+}
+
+/* Ensure content stays on top of blossoms */
+header, section, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:80px 20px;
+}
+
+header h1{
+    font-size:60px;
+    margin-bottom:10px;
+    font-family:'Bubblegum Sans', cursive;
+}
+
+header p{
+    font-size:20px;
+}
+
+/* Clock */
+.clock-box{
+    width:320px;
+    margin:35px auto;
+    padding:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+#clock{
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.clock-box h2{
+    margin-bottom:10px;
+}
+
+.clock-box p{
+    opacity:0.9;
+}
+
+/* Sections */
+section{
+    padding:70px 10%;
+}
+
+section h2{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+/* About */
+.about{
+    background:rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:30px;
+}
+
+/* Work Section */
+.work-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.work-box{
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.work-box:hover{
+    transform:translateY(-10px);
+}
+
+.work-box h3{
+    margin-bottom:10px;
+}
+
+/* Social Links */
+.social-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+/* Channel circle */
+.channel-circle{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    text-decoration:none;
+    color:#fff;
+    background:#000;
+}
+.channel-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.channel-circle span{
+    position:absolute;
+    bottom:8px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-weight:700;
+    font-size:13px;
+    text-shadow:0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* Video gallery */
+.video-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+.video-thumb{
+    background:rgba(255,255,255,0.06);
+    padding:12px;
+    border-radius:12px;
+    text-align:center;
+}
+.video-thumb video{
+    width:100%;
+    border-radius:8px;
+    display:block;
+}
+.video-title{
+    margin-top:8px;
+    font-size:14px;
+}
+
+.social-card{
+    width:300px;
+    padding:30px;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.social-card:hover{
+    transform:scale(1.05);
+}
+
+.social-card h3{
+    margin-bottom:10px;
+}
+
+/* Contact */
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:10px 0;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<!-- Background cherry blossom scene -->
+<div id="blossom-bg"></div>
+<div id="blossom-tree" aria-hidden="true">
+    <div class="tree-trunk"></div>
+    <div class="tree-branch branch-one"></div>
+    <div class="tree-branch branch-two"></div>
+    <div class="tree-branch branch-three"></div>
+    <div class="tree-bloom bloom-one"></div>
+    <div class="tree-bloom bloom-two"></div>
+    <div class="tree-bloom bloom-three"></div>
+    <div class="tree-bloom bloom-four"></div>
+</div>
+
+<header>
+    <h1>🎬 My Editing Portfolio</h1>
+    <p>Cinematic • Reels • Shorts • YouTube Videos</p>
+
+    <div class="clock-box">
+        <div id="clock"></div>
+
+        <h2>📌 Book Now</h2>
+
+        <p>
+            Time is precious...stop thinking.<br>
+              Let's create something amazing together! <br>
+        </p>
+    </div>
+
+</header>
+
+<!-- About -->
+<section>
+    <h2>About Me</h2>
+
+    <div class="about">
+        <p>
+            Hi, I'm a video editor passionate about creating cinematic edits,
+            YouTube videos, Instagram reels and engaging content for creators
+            and brands. I specialize in smooth editing and storytelling to bring your vision to life <3
+        </p>
+    </div>
+</section>
+
+<!-- My Work -->
+<section id="my-work">
+    <h2>My Work</h2>
+
+    <div class="work-container">
+
+        <!-- A simple video gallery. Put your video files inside a `videos/` folder
+             and update the `videoFiles` array in the script below (or leave names as-is).
+        -->
+        <div id="video-gallery" class="video-gallery">
+            <!-- JS will populate videos here -->
+        </div>
+
+    </div>
+</section>
+
+<!-- YouTube & Instagram -->
+<section>
+    <h2>Watch My Content</h2>
+
+    <div class="social-container">
+
+        <a class="social-card"
+        href="https://youtu.be/6U84xYzywas?si=BIKftbcwVyVC9fwH"
+        target="_blank">
+
+            <h3>▶ YouTube Videos</h3>
+            <p>Click to watch my edits</p>
+
+        </a>
+
+        <a class="social-card"
+        href="https://www.instagram.com/pra.kriti.0_0?igsh=MWVuNXlndnJoOWI3cQ=="
+        target="_blank">
+
+            <h3>📸 Instagram </h3>
+            <p>Click to view my reels</p>
+
+        </a>
+
+        <!-- Circular YouTube channel card: replace href and src as needed -->
+        <a class="channel-circle" href="https://youtube.com/@she_isfishy?si=ZKMLrQymQBxXjvnZ" target="_blank">
+            <img src="https://yt3.googleusercontent.com/g2UERwz0UW93pI2ioAgaf0vUrsqrB4FFSqeWwuX8gspZvp_0ncBuAjUH9UQL948w62fBA4qfiw=s900-c-k-c0x00ffffff-no-rj" alt="My YouTube channel profile picture">
+            <span>My Channel</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact">
+    <h2>Contact Me</h2>
+
+    <p>📞 8376957809 </p>
+    <p>📷 @imclueless0_0</p>
+    <p>📩 deadaisy04@gmail.com   </p>
+</section>
+
+<footer>
+    © 2026 My Editing Portfolio | All Rights Reserved
+</footer>
+
+<script>
+// --- Clock Function ---
+function updateClock() {
+    let now = new Date();
+
+    let hours = String(now.getHours()).padStart(2, "0");
+    let minutes = String(now.getMinutes()).padStart(2, "0");
+    let seconds = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("clock").innerHTML =
+        hours + ":" + minutes + ":" + seconds;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// --- Cherry Blossom Petal Generator ---
+const blossomBg = document.getElementById('blossom-bg');
+const myWork = document.getElementById('my-work');
+const activePetals = [];
+
+function overlapsMyWork(x, y, size) {
+    const rect = myWork.getBoundingClientRect();
+    const margin = 18;
+
+    return (
+        x + size > rect.left - margin &&
+        x < rect.right + margin &&
+        y + size > rect.top - margin &&
+        y < rect.bottom + margin
+    );
+}
+
+function createBlossomPetal() {
+    const petal = document.createElement('div');
+    petal.classList.add('falling-blossom');
+    petal.innerHTML = '&#10047;';
+
+    const size = Math.random() * 9 + 13;
+    const startX = window.innerWidth - (Math.random() * 220 + 30);
+    const startY = Math.random() * 145 + 22;
+    const fallDistance = window.innerHeight + 120;
+    const drift = Math.random() * 360 + 180;
+    const sway = Math.random() * 42 + 18;
+    const duration = Math.random() * 9000 + 12000;
+    const spin = Math.random() > 0.5 ? 1 : -1;
+
+    petal.style.fontSize = size + 'px';
+    blossomBg.appendChild(petal);
+
+    activePetals.push({
+        el: petal,
+        size,
+        startX,
+        startY,
+        fallDistance,
+        drift,
+        sway,
+        duration,
+        spin,
+        born: performance.now()
+    });
+}
+
+function movePetals(now) {
+    for (let i = activePetals.length - 1; i >= 0; i--) {
+        const petal = activePetals[i];
+        const progress = (now - petal.born) / petal.duration;
+
+        if (progress >= 1) {
+            petal.el.remove();
+            activePetals.splice(i, 1);
+            continue;
+        }
+
+        const eased = progress * progress * (3 - 2 * progress);
+        const x = petal.startX - petal.drift * eased + Math.sin(progress * Math.PI * 6) * petal.sway;
+        const y = petal.startY + petal.fallDistance * eased;
+        const rotation = progress * 540 * petal.spin;
+        const scale = 0.75 + Math.sin(progress * Math.PI) * 0.35;
+        const nearWork = overlapsMyWork(x, y, petal.size);
+
+        petal.el.style.opacity = nearWork ? '0' : String(0.18 + Math.sin(progress * Math.PI) * 0.62);
+        petal.el.style.transform = `translate(${x}px, ${y}px) rotate(${rotation}deg) scale(${scale})`;
+    }
+
+    requestAnimationFrame(movePetals);
+}
+
+setInterval(createBlossomPetal, 550);
+requestAnimationFrame(movePetals);
+</script>
+
+<script>
+// Video gallery: list your video file paths here (relative to this HTML file)
+const videoFiles = [
+    'videos/video1.mp4',
+    'videos/video2.mp4',
+    'videos/video3.mp4'
+];
+
+const gallery = document.getElementById('video-gallery');
+
+videoFiles.forEach((src, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'video-thumb';
+
+    const video = document.createElement('video');
+    video.src = src;
+    video.controls = true;
+    video.preload = 'metadata';
+
+    const title = document.createElement('div');
+    title.className = 'video-title';
+    title.textContent = `Video ${i + 1}`;
+
+    wrap.appendChild(video);
+    wrap.appendChild(title);
+    gallery.appendChild(wrap);
+});
+
+/* Notes for deployment:
+   - Create a `videos` folder next to this HTML file and put your .mp4/.webm files inside.
+   - Update the `videoFiles` array above with the correct filenames.
+   - For the circular YouTube card, add a `channel.jpg` image file and update the link.
+*/
+</script>
+
+</body>
+</html>
